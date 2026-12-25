@@ -65,13 +65,15 @@ jobs:
   publish-ghcr:
     name: Publish to GitHub Container Registry
     needs: build-and-scan
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !env.ACT
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
+        if: ${{ !env.ACT }}
         uses: actions/checkout@v4
 
       - name: Log in to GHCR
+        if: ${{ !env.ACT }}
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -79,6 +81,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push image to GHCR
+        if: ${{ !env.ACT }}
         run: |
           IMAGE="ghcr.io/${{ github.repository_owner }}/personal-finance"
           IMAGE_LOWER=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
