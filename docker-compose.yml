@@ -1,0 +1,45 @@
+services:
+  # Local offline container registry (like a private Docker Hub on your laptop)
+  registry:
+    image: registry:2
+    container_name: local-registry
+    ports:
+      - "5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
+    restart: unless-stopped
+
+  # Personal Finance web app (pulls from local registry or builds from Dockerfile)
+  app:
+    image: localhost:5000/personal-finance:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: personal-finance-app
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_VERSION=1.0.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Optional visual uptime monitoring dashboard (start with: docker compose --profile monitoring up -d)
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    profiles: ["monitoring"]
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  registry_data:
+  uptime_kuma_data:

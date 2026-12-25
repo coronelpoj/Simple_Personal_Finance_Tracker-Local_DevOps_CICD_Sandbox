@@ -1,0 +1,12 @@
+.git
+.github
+.pytest_cache
+.ruff_cache
+.venv
+venv
+__pycache__
+*.pyc
+tests
+README.md
+docker-compose.yml
+data.json
