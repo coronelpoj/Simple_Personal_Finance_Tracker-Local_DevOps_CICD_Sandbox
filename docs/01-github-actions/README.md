@@ -7,7 +7,7 @@
 ## What Is It?
 
 * **GitHub Actions** is a free robot built into GitHub. Whenever you push code or open a pull request, GitHub spins up a temporary virtual computer (called a **runner**), reads your `.yml` instruction file, and runs every command you listed.
-* **`act`** is a free command-line tool that reads the *exact same* `.github/workflows/ci.yml` file and runs it **locally on your laptop** inside Docker.
+* **`act`** is a free command-line tool that reads the *exact same* `.github/workflows/ci.yml` file and runs it **locally on your machine** inside Docker.
 
 ### Real-World Analogy
 Think of **GitHub Actions** as the **conveyor belt controller** in a factory. It doesn't do the welding or painting itself—instead, it decides *what order* the stations run in (`Lint → Test → Build → Scan → Publish`) and stops the line if any station fails.

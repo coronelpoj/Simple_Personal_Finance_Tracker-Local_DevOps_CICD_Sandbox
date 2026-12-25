@@ -13,7 +13,7 @@ A **container registry** is like a **warehouse (or app store) for Docker images*
 When your CI pipeline finishes building, testing, and scanning a Docker image, it needs a central place to store that finished image so that servers (or your local Docker Compose) can download and run it.
 
 This project uses **two** 100% free registries:
-1. **Local Registry (`registry:2` at `localhost:5000`):** Runs inside a container on your own laptop for completely offline practice—no account, no login, no internet needed to push or pull.
+1. **Local Registry (`registry:2` at `localhost:5000`):** Runs inside a container on your own machine for completely offline practice—no account, no login, no internet needed to push or pull.
 2. **GitHub Container Registry (`ghcr.io`):** Free cloud registry built into GitHub. When you push to `main` on GitHub, Actions uploads your image there automatically.
 
 ### Real-World Analogy

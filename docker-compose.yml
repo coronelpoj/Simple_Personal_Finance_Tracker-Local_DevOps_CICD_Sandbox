@@ -1,5 +1,5 @@
 services:
-  # Local offline container registry (like a private Docker Hub on your laptop)
+  # Local offline container registry (like a private Docker Hub on your machine)
   registry:
     image: registry:2
     container_name: local-registry

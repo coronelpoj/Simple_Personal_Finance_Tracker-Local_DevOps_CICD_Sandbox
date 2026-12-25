@@ -33,7 +33,7 @@ If a single Docker container is a **musician**, Docker Compose is the **sheet mu
 | `uptime-kuma` *(optional)* | `louislam/uptime-kuma:1` | `localhost:3001` | Visual uptime monitor (only starts with `--profile monitoring`). |
 
 ### Key Concepts Used in Our File
-* **`ports: ["8000:8000"]`**: Maps `port on your laptop : port inside container`.
+* **`ports: ["8000:8000"]`**: Maps `port on your machine : port inside container`.
 * **`volumes:`**: Creates persistent storage (`registry_data`, `uptime_kuma_data`) so data survives container restarts.
 * **`profiles: ["monitoring"]`**: Keeps `uptime-kuma` optional so the default startup stays fast and light on RAM.
 * **`healthcheck:`**: Periodically calls `/health` inside the `app` container so Docker knows whether the app is `healthy` or `unhealthy`.
